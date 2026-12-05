@@ -1,3 +1,5 @@
+<img src="media/logo.png" width="128" align="right" alt="">
+
 # Stance Weapon Swap
 
 A World of Warcraft addon for warriors that equips the right weapons when you change stance, including in combat, without writing macros.

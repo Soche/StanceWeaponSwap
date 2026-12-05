@@ -3,3 +3,4 @@ package-as: StanceWeaponSwap
 ignore:
   - README.md
   - .github
+  - media
