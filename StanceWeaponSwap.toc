@@ -8,6 +8,7 @@
 ## AddonCompartmentFuncOnEnter: StanceWeaponSwap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: StanceWeaponSwap_OnAddonCompartmentLeave
 ## SavedVariablesPerCharacter: StanceWeaponSwapDB
+## X-Curse-Project-ID: 1854606
 
 StanceWeaponSwap.lua
 UI.lua
