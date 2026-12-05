@@ -54,3 +54,22 @@ Right-click the minimap button to turn swapping on or off. Settings are locked i
 ## License
 
 MIT
+
+## Publishing
+
+Releases are built by [BigWigs Packager](https://github.com/BigWigsMods/packager). Push a version tag to publish:
+
+```bash
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+The zip always goes to GitHub Releases. To also upload to CurseForge and Wago:
+
+1. Create the project on [CurseForge](https://authors.curseforge.com/) and on [Wago Addons](https://addons.wago.io/developers).
+2. Add their IDs to `StanceWeaponSwap.toc`:
+   ```
+   ## X-Curse-Project-ID: 123456
+   ## X-Wago-ID: abcd1234
+   ```
+3. Add the API tokens as repository secrets named `CF_API_KEY` and `WAGO_API_TOKEN` (Settings → Secrets and variables → Actions).
