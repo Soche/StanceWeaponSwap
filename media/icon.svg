@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="36 36 440 440">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#4a1c12"/>
+      <stop offset="1" stop-color="#140806"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7dc84"/>
+      <stop offset="1" stop-color="#b07a24"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2f6f8"/>
+      <stop offset="0.5" stop-color="#c3ced6"/>
+      <stop offset="1" stop-color="#7d8e9b"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c22e22"/>
+      <stop offset="1" stop-color="#6a110c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <circle cx="256" cy="256" r="220" fill="url(#bg)"/>
+
+  <!-- swap arrows -->
+  <g fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round">
+    <path d="M77.5,191 A190,190 0 0 1 434.5,191"/>
+    <path d="M434.5,321 A190,190 0 0 1 77.5,321"/>
+  </g>
+  <g fill="#e9c463">
+    <polygon points="411.9,199.2 457.1,182.8 444.8,219.2"/>
+    <polygon points="100.1,312.8 54.9,329.2 67.2,292.8"/>
+  </g>
+
+  <!-- sword -->
+  <g transform="translate(84 0) rotate(8 256 256) translate(256 256) scale(0.88) translate(-256 -256)" stroke="#1b1210" stroke-width="5" stroke-linejoin="round">
+    <polygon points="256,95 272,127 272,318 240,318 240,127" fill="url(#steel)"/>
+    <line x1="256" y1="135" x2="256" y2="308" stroke="#8796a2" stroke-width="4"/>
+    <rect x="198" y="316" width="116" height="20" rx="7" fill="url(#gold)"/>
+    <rect x="246" y="336" width="20" height="54" rx="4" fill="#5c2f1b"/>
+    <circle cx="256" cy="402" r="14" fill="url(#gold)"/>
+  </g>
+
+  <!-- shield -->
+  <g transform="translate(176 262) scale(0.95) translate(-256 -280)">
+    <path d="M186,200 Q186,188 198,188 L314,188 Q326,188 326,200 L326,262 C326,318 296,350 256,372 C216,350 186,318 186,262 Z"
+          fill="url(#red)" stroke="#1b1210" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M186,200 Q186,188 198,188 L314,188 Q326,188 326,200 L326,262 C326,318 296,350 256,372 C216,350 186,318 186,262 Z"
+          fill="none" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M216,238 L256,272 L296,238" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M216,276 L256,310 L296,276" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

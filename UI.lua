@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 local MAIN_HAND, OFF_HAND = ns.MAIN_HAND, ns.OFF_HAND
-local ICON = "Interface\\Icons\\Ability_Warrior_DefensiveStance"
+local ICON = "Interface\\AddOns\\StanceWeaponSwap\\textures\\icon"
 local EMPTY_SLOT = {
     [MAIN_HAND] = "Interface\\Paperdoll\\UI-PaperDoll-Slot-MainHand",
     [OFF_HAND] = "Interface\\Paperdoll\\UI-PaperDoll-Slot-SecondaryHand",
@@ -307,7 +307,6 @@ local function CreateMinimapButton()
     icon:SetTexture(ICON)
     icon:SetSize(20, 20)
     icon:SetPoint("TOPLEFT", 7, -5)
-    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
     local border = b:CreateTexture(nil, "OVERLAY")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")

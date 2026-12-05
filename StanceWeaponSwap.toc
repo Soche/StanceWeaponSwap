@@ -3,7 +3,7 @@
 ## Notes: Automatically equips the weapons you saved for each stance when you change stance.
 ## Author: Soche
 ## Version: @project-version@
-## IconTexture: Interface\Icons\Ability_Warrior_DefensiveStance
+## IconTexture: Interface\AddOns\StanceWeaponSwap\textures\icon
 ## AddonCompartmentFunc: StanceWeaponSwap_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: StanceWeaponSwap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: StanceWeaponSwap_OnAddonCompartmentLeave
