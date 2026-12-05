@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Stance Weapon Swap
+## Notes: Automatically equips the weapons you saved for each stance when you change stance.
+## Author: Soche
+## Version: 1.1.0
+## IconTexture: Interface\Icons\Ability_Warrior_DefensiveStance
+## AddonCompartmentFunc: StanceWeaponSwap_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: StanceWeaponSwap_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: StanceWeaponSwap_OnAddonCompartmentLeave
+## SavedVariablesPerCharacter: StanceWeaponSwapDB
+
+StanceWeaponSwap.lua
+UI.lua
