@@ -22,6 +22,7 @@ local function KeysFor(form)
     for key, f in pairs(ns.taken) do
         if f == form then keys[#keys + 1] = GetBindingText and GetBindingText(key) or key end
     end
+    if ns.GetKey(form) then keys[#keys + 1] = GetBindingText(ns.GetKey(form)) end
     table.sort(keys)
     return #keys > 0 and ("Keys: " .. table.concat(keys, ", ")) or "|cff888888No key found|r"
 end
@@ -73,9 +74,72 @@ local function CreateSlotButton(row, form, slot)
     return b
 end
 
+local listening  -- the key button waiting for a key press
+local UpdateWindow
+
+local function Listen(b)
+    if listening then
+        listening:EnableKeyboard(false)
+        listening:EnableMouseWheel(false)
+        listening:UnlockHighlight()
+    end
+    listening = b
+    if b then
+        b:EnableKeyboard(true)
+        b:EnableMouseWheel(true)
+        b:LockHighlight()
+    end
+    UpdateWindow()
+end
+
+local MODIFIER = { LSHIFT = true, RSHIFT = true, LCTRL = true, RCTRL = true, LALT = true, RALT = true,
+    LMETA = true, RMETA = true, UNKNOWN = true }
+
+local function KeyPressed(b, key)
+    if listening ~= b or MODIFIER[key] then return end
+    Listen(nil)
+    if key == "ESCAPE" then return end
+    if IsShiftKeyDown() then key = "SHIFT-" .. key end
+    if IsControlKeyDown() then key = "CTRL-" .. key end
+    if IsAltKeyDown() then key = "ALT-" .. key end
+    ns.SetKey(b.form, key)
+end
+
+local function CreateKeyButton(row, form)
+    local b = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
+    b:SetSize(110, 22)
+    b.form = form
+    b:RegisterForClicks("AnyUp")
+    b:SetScript("OnClick", function(self, mouse)
+        local number = mouse == "MiddleButton" and "3" or mouse:match("^Button(%d+)$")
+        if mouse == "RightButton" then
+            Listen(nil)
+            ns.SetKey(form, nil)
+        elseif mouse == "LeftButton" then
+            Listen(listening ~= self and self or nil)
+        elseif number then
+            KeyPressed(self, "BUTTON" .. number)
+        end
+    end)
+    b:SetScript("OnKeyDown", KeyPressed)
+    b:SetScript("OnMouseWheel", function(self, delta)
+        KeyPressed(self, delta > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN")
+    end)
+    b:EnableKeyboard(false)
+    b:EnableMouseWheel(false)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("Extra key for this stance")
+        GameTooltip:AddLine("Only needed if your normal stance key isn't found. Click, then press a key. Escape cancels. Right-click to remove the key.", 0, 1, 0, true)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", GameTooltip_Hide)
+    return b
+end
+
 local function CreateRow(parent, form)
     local row = CreateFrame("Frame", nil, parent)
-    row:SetSize(400, 50)
+    row:SetSize(520, 50)
 
     row.current = row:CreateTexture(nil, "BACKGROUND")
     row.current:SetAllPoints()
@@ -101,6 +165,9 @@ local function CreateRow(parent, form)
     row.offHand = CreateSlotButton(row, form, OFF_HAND)
     row.offHand:SetPoint("LEFT", row.mainHand, "RIGHT", 6, 0)
 
+    row.key = CreateKeyButton(row, form)
+    row.key:SetPoint("LEFT", row.offHand, "RIGHT", 14, 0)
+
     row.save = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
     row.save:SetSize(84, 22)
     row.save:SetPoint("TOPRIGHT", -4, -2)
@@ -119,6 +186,7 @@ local function CreateRow(parent, form)
     row.clear:SetText("Clear")
     row.clear:SetScript("OnClick", function() ns.ClearSet(form) end)
 
+    controls[#controls + 1] = row.key
     controls[#controls + 1] = row.save
     controls[#controls + 1] = row.clear
     controls[#controls + 1] = row.mainHand
@@ -140,7 +208,7 @@ local function UpdateSlot(button, link, coveredBy2H)
     end
 end
 
-local function UpdateWindow()
+function UpdateWindow()
     if not window or not window:IsShown() then return end
     local db = ns.DB()
     local inCombat = InCombatLockdown()
@@ -158,6 +226,8 @@ local function UpdateWindow()
             row.stanceIcon:SetTexture((GetShapeshiftFormInfo(form)))
             row.name:SetText(ns.StanceName(form))
             row.keys:SetText(KeysFor(form))
+            local key = ns.GetKey(form)
+            row.key:SetText(listening == row.key and "Press a key" or key and GetBindingText(key) or "Set key")
             row.current:SetShown(form == current)
             local set = db.sets[form] or {}
             local twoHander = ns.IsTwoHander(set[MAIN_HAND])
@@ -196,7 +266,7 @@ end
 
 local function CreateWindow()
     local f = CreateFrame("Frame", "StanceWeaponSwapFrame", UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(430, 280)
+    f:SetSize(550, 280)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:SetClampedToScreen(true)
@@ -235,6 +305,7 @@ local function CreateWindow()
     f.status:SetJustifyH("LEFT")
 
     f:SetScript("OnShow", UpdateWindow)
+    f:SetScript("OnHide", function() Listen(nil) end)
     return f
 end
 

@@ -17,7 +17,7 @@ It finds stance keys bound to:
 - the main action bar, but only where every stance page has a stance in that position, so a key that's an attack on another page is never taken
 - bars from UI addons that use `CLICK` bindings
 
-If it can't find your key, bind one under **Key Bindings → AddOns → Stance Weapon Swap**.
+If it can't find your key, open `/sws`, click **Set key** next to the stance and press a key. Right-click removes it.
 
 Changing stance by clicking the stance bar also swaps weapons, but only out of combat.
 

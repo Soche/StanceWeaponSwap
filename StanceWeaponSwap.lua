@@ -10,8 +10,8 @@
 --   The game only allows weapon swaps in combat from a key press (like a macro's
 --   /equip). So for each stance the addon makes a hidden secure button that does
 --   "/cast <stance>" + "/equipslot" for the saved weapons, and points the keys you
---   already use for your stances at those buttons. You can also bind the buttons
---   yourself under Key Bindings > AddOns > Stance Weapon Swap.
+--   already use for your stances at those buttons. You can also give a stance
+--   its own key in the settings window.
 
 local ADDON, ns = ...
 local MAIN_HAND, OFF_HAND = 16, 17
@@ -82,9 +82,14 @@ for i = 1, NUM_BUTTONS do
     b:SetAttribute("type", "macro")
     b:Hide()
     buttons[i] = b
-    _G["BINDING_NAME_CLICK " .. BUTTON_PREFIX .. i .. ":LeftButton"] = "Stance " .. i .. " + weapons"
 end
-BINDING_HEADER_STANCEWEAPONSWAP = "Stance Weapon Swap"
+
+-- Extra keys are set in our own window. Listing them in the game's Keybindings
+-- page (Bindings.xml and BINDING_NAME_ globals) taints that page, and its
+-- push-to-talk row then fails with ADDON_ACTION_FORBIDDEN.
+local function Command(form) return "CLICK " .. BUTTON_PREFIX .. form .. ":LeftButton" end
+
+function ns.GetKey(form) return (GetBindingKey(Command(form))) end
 
 local function MacroText(form)
     local name = SpellName(StanceSpellID(form))
@@ -398,6 +403,24 @@ function ns.ClearSet(form)
     Refresh()
 end
 
+-- key = nil removes the stance's extra key.
+function ns.SetKey(form, key)
+    if not CanEdit() then return end
+    local command = Command(form)
+    local old = key and GetBindingAction(key) or ""
+    for _, k in ipairs({ GetBindingKey(command) }) do SetBinding(k) end
+    if key then
+        if not SetBindingClick(key, BUTTON_PREFIX .. form, "LeftButton") then
+            Print("couldn't use " .. key .. ".")
+        elseif old ~= "" and old ~= command then
+            Print(key .. " was used for " .. (_G["BINDING_NAME_" .. old] or old) .. ". It now does "
+                .. StanceName(form) .. " + weapons.")
+        end
+    end
+    SaveBindings(GetCurrentBindingSet())
+    Refresh()
+end
+
 function ns.SetEnabled(enabled)
     if not CanEdit() then return end
     DB().enabled = enabled
@@ -433,8 +456,15 @@ SlashCmdList.STANCEWEAPONSWAP = function(msg)
             any = true
             Print(key .. " -> " .. StanceName(f) .. " + weapons")
         end
+        for f = 1, ns.NumStances() do
+            local key = ns.GetKey(f)
+            if key then
+                any = true
+                Print(key .. " -> " .. StanceName(f) .. " + weapons")
+            end
+        end
         if not any then
-            Print("didn't find any keys for your stances. Bind them under Key Bindings > AddOns > Stance Weapon Swap.")
+            Print("didn't find any keys for your stances. Set them in the settings window, /sws.")
         end
     elseif cmd == "on" or cmd == "off" then
         ns.SetEnabled(cmd == "on")
